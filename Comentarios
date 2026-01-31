@@ -1,0 +1,185 @@
+package examen.pkg3.m1;
+
+public class EXAMEN3M1 {
+
+    public static void main(String[] args) {
+        
+        // ==============================
+        // EJERCICIO #1: sumaDig(n)
+        // ==============================
+        // Suma los dígitos de un número
+        // Ejemplo: 123 → 1 + 2 + 3 = 6
+        System.out.println("sumaDig(123) = " + sumaDig(123));
+
+        // ==============================
+        // EJERCICIO #2: seEncuentra(n, dig)
+        // ==============================
+        // Verifica si un dígito está dentro del número
+        // Ejemplo: 12345 contiene el 3 → true
+        System.out.println("seEncuentra(12345, 3) = " + seEncuentra(12345, 3));
+
+        // ==============================
+        // EJERCICIO #3: mismosDigitos(n, m)
+        // ==============================
+        // Verifica si dos números tienen los mismos dígitos
+        // Ejemplo: 2131 y 321 → mismos dígitos → true
+        System.out.println("mismosDigitos(2131, 321) = " + mismosDigitos(2131, 321));
+
+        // ==============================
+        // EJERCICIO #4: frecuencia(n, dig)
+        // ==============================
+        // Cuenta cuántas veces aparece un dígito
+        // Ejemplo: 15567, dig=5 → aparece 2 veces
+        System.out.println("frecuencia(15567, 5) = " + frecuencia(15567, 5));
+
+        // ==============================
+        // EJERCICIO #5: digDiferentes(n)
+        // ==============================
+        // Verifica si todos los dígitos son distintos
+        // Ejemplo: 12345 → true | 1223 → false
+        System.out.println("digDiferentes(12345) = " + digDiferentes(12345)); 
+
+        // ==============================
+        // EJERCICIO #6: mismosDigitos(a, b, c)
+        // ==============================
+        // Verifica si los 3 números tienen los mismos dígitos
+        // Ejemplo: 123, 231, 312 → true
+        System.out.println("mismosDigitos(123, 231, 312) = " + mismosDigitos(123, 231, 312)); 
+
+    }
+
+    //Examen #3. Lógica con Ciclos. Implementar en Java:
+    //
+    //Al menos 5 Funciones sobre dígitos de un entero.
+    //Cómo ejercicios base de dígitos, implementar: 
+    //mismosDig(n, m)
+    //
+    //==========================================================================
+    //EJERCICIO#1
+    //sumaDig( n ) : Función que devuelve la suma de los dígitos del entero n.
+    //ejemlo:
+    //  n= 123 -> 6
+    public static int sumaDig(int n) {
+        int n1 = n, suma = 0, d = 0;
+        //  123 > 0  
+        while (n1 > 0) { //existe digitos? 
+
+            d = n1 % 10; // accesar digito // 3 2 1
+            n1 = n1 / 10; // cortar digito
+
+            suma = suma + d;
+
+        }
+        return suma;
+
+    }
+
+    //EJERCICIO#2
+    //seEncuentra(n, dig) : Función Lógica que devuelve True, si el dígito dig, se encuentra en el entero n.
+    //                             12345       3
+    public static boolean seEncuentra(int n, int dig) {
+        int n1 = n, d = 0;
+        //  123 > 0  
+        while (n1 > 0) { //existe digitos? 
+
+            d = n1 % 10; // accesar digito  // 5
+            n1 = n1 / 10; // cortar digito
+            // 5 ==  3 ??
+            if (d == dig) {
+                return true;
+            }
+
+        }
+        return false;
+
+    }
+
+    //EJERCICIO#3
+    //mismosDigitos(n, m) :
+    //Función Lógica que devuelve True, si los enteros n y m tienen los mismos dígitos. Ej. Si n = 2131, m = 321devuelve True.    
+    //
+    public static boolean mismosDigitos(int n, int m) {
+        // Verificación bidireccional usando operador AND (&&)
+        // 
+        // estanTodos(n, m): Verifica que todos los dígitos de n estén en m
+        // estanTodos(m, n): Verifica que todos los dígitos de m estén en n
+        //
+        // Solo si AMBAS son true, entonces tienen los mismos dígitos
+        //
+        // Ejemplo: n=123, m=12
+        // - estanTodos(123, 12) = false (el 3 no está en 12)
+        // - estanTodos(12, 123) = true (pero no importa)
+        // - Resultado: false && true = false ✓ Correcto
+
+        return estanTodos(n, m) && estanTodos(m, n);
+    }
+
+    //                                 2131   321
+    public static boolean estanTodos(int n, int m) {
+        int n1 = n, d = 0;
+        //      0 > 0
+        while (n1 > 0) { //existe digitos? 
+
+            d = n1 % 10; // accesar digito  // 2
+            n1 = n1 / 10; // cortar digito  // 0
+            //               2131     2
+            if (!seEncuentra(n, d)) {
+                return false;
+            }
+
+        }
+        return true;
+
+    }
+
+    //EJERCICIO#4
+    //frecuencia(n, dig) :
+    //Función que devuelve la cantidad de dígitos dig, que aparecen en el entero n.
+    // n = 1 5 5 6 7 , dig=5
+    public static int frecuencia(int n, int dig) {
+        int n1 = n, d = 0, c = 0;
+        //      0 > 0
+        while (n1 > 0) { //existe digitos? 
+
+            d = n1 % 10; // accesar digito  // 
+            n1 = n1 / 10; // cortar digito  // 
+            //             
+            if (d == dig) {
+                c++;
+            }
+
+        }
+        return c;
+
+    }
+    //EJERCICIO#5
+    //digDiferentes( n ) :
+    //Función Lógica que devuelve True, si todos los dígitos del entero n, son diferentes
+    // n = 1 2 3 4 5
+
+    public static boolean digDiferentes(int n) {
+        int n1 = n, d = 0, c = 0;
+        //      0 > 0
+        while (n1 > 0) { //existe digitos? 
+
+            d = n1 % 10; // accesar digito  // 5
+            n1 = n1 / 10; // cortar digito  // 1234
+
+            //           12345    5  
+            if (frecuencia(n, d) > 1) {
+                return false;
+            }
+
+        }
+        return true;
+
+    }
+
+    //EJERCICIO#6
+    //mismosDigitos (a, b, c, d, e) :
+    //Función Lógica que devuelve True, si todos los argumentos tienen los mismos dígitos.
+    public static boolean mismosDigitos(int a, int b, int c) {
+
+        return mismosDigitos(a, b) && mismosDigitos(b, c);
+    }
+}

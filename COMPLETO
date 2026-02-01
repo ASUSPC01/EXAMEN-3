@@ -1,0 +1,328 @@
+package examen.pkg3.original;
+
+public class EXAMEN3ORIGINAL {
+
+    public static void main(String[] args) {
+        //
+        //Al menos 5 Funciones sobre dígitos de un entero. 
+        //
+        System.out.println("#Al menos 5 Funciones sobre dígitos de un entero");
+        //EJERCICIO # 1 
+        System.out.println("EJERCICIO1 = "+sumaDig(123));
+        //EJERCICIO # 2
+        System.out.println("EJERCICIO2 = "+seEncuentra(12345, 3));
+        //EJERCICIO # 3
+        System.out.println("EJERCICIO3 = "+mismosDigitos(2131, 321));
+        //EJERCICIO # 4
+        System.out.println("EJERCICIO4 = "+frecuencia(15567, 5));
+        //EJERCICIO # 5
+        System.out.println("EJERCICIO5 = "+digDiferentes(12345));
+        //EJERCICIO # 6 (EXTRA QUE EL ING QUIERE QUE ESTE EN EL EXAMEN)
+        System.out.println("EJERCICIO6 = "+mismosDigitos(123, 321, 231));
+        //
+        //Al menos 5 Funciones de consultas sobre cadenas de caracteres.
+        //
+        System.out.println("#Al menos 5 Funciones de consultas sobre cadenas de caracteres");
+        //EJERCICIO # 1
+        System.out.println("EJERCICIO1 = "+existeDigito("abc1"));
+        //EJERCICIO # 2
+        System.out.println("EJERCICIO2 = "+frecuencia("banana", 'a'));
+        //EJERCICIO # 3
+        System.out.println("EJERCICIO3 = "+diferentes("abc"));
+        //EJERCICIO # 4
+        System.out.println("EJERCICIO4 = "+palindrome("radar"));
+        //EJERCICIO # 5
+        System.out.println("EJERCICIO5 = "+seEncuentra("mundo", 'd'));
+        //EJERCICIO # 6 (EXTRA QUE EL ING QUIERE QUE ESTE EN EL EXAMEN)
+        System.out.println("EJERCICIO6 = "+mismosChar("abc", "bca"));
+        //
+        //Al menos 5 Funciones o Procedimientos de subCadenas.
+        //
+        System.out.println("#Al menos 5 Funciones o Procedimientos de subCadenas.");
+        //EJERCICIO # 1
+        System.out.println("EJERCICIO1 = ");
+        mostrarSubcadenas("hola");
+        //EJERCICIO # 2
+        System.out.println("EJERCICIO2 = ");
+        mostrarPalindromes("radar");
+        //EJERCICIO # 3
+        System.out.println("EJERCICIO3 = ");
+        mostrarDiferentes("abca");
+        //EJERCICIO # 4
+        System.out.println("EJERCICIO4 = ");
+        mostrarLongitud("hola", 3);
+        //EJERCICIO # 5
+        System.out.println("EJERCICIO5 = ");
+        mostrarExisteDigito("a1b2");
+
+    }
+
+    //Examen #3. Lógica con Ciclos. Implementar en Java:
+    //==========================================================================
+    //
+    //======== Al menos 5 Funciones sobre dígitos de un entero. ================
+    //   Cómo ejercicios base de dígitos, implementar: mismosDig(n, m)
+    //
+    //==========================================================================
+    //EJERCICIO#1
+    //sumaDig( n ) : Función que devuelve la suma de los dígitos del entero n.
+    //ejemplo: n= 123 -> 6
+    public static int sumaDig(int n) {
+        int n1 = n, suma = 0, d = 0;
+        while (n1 > 0) { //existe digitos? 
+            d = n1 % 10; // accesar digito 
+            n1 = n1 / 10; // cortar digito
+            suma = suma + d;
+        }
+        return suma;
+
+    }
+
+    //EJERCICIO#2
+    //seEncuentra(n, dig) : Función Lógica que devuelve True, si el dígito dig, se encuentra en el entero n.
+    public static boolean seEncuentra(int n, int dig) {
+        int n1 = n, d = 0;
+        while (n1 > 0) { //existe digitos? 
+            d = n1 % 10; // accesar digito  
+            n1 = n1 / 10; // cortar digito
+            if (d == dig) {
+                return true;
+            }
+        }
+        return false;
+
+    }
+
+    //EJERCICIO#3
+    //mismosDigitos(n, m) : Función Lógica que devuelve True, si los enteros n y m tienen los mismos dígitos. Ej. Si n = 2131, m = 321 . > devuelve True.    
+    public static boolean mismosDigitos(int n, int m) {
+        return estanTodos(n, m) && estanTodos(m, n);
+    }
+
+    public static boolean estanTodos(int n, int m) {
+        int n1 = n, d = 0;
+        while (n1 > 0) { //existe digitos? 
+            d = n1 % 10; // accesar digito  
+            n1 = n1 / 10; // cortar digito  
+            if (!seEncuentra(m, d)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //EJERCICIO#4
+    //frecuencia(n, dig) :Función que devuelve la cantidad de dígitos dig, que aparecen en el entero n.
+    public static int frecuencia(int n, int dig) {
+        int n1 = n, d = 0, c = 0;
+        //      0 > 0
+        while (n1 > 0) { //existe digitos? 
+            d = n1 % 10; // accesar digito 
+            n1 = n1 / 10; // cortar digito               
+            if (d == dig) {
+                c++;
+            }
+        }
+        return c;
+    }
+    //EJERCICIO#5
+    //digDiferentes( n ) : Función Lógica que devuelve True, si todos los dígitos del entero n, son diferentes
+
+    public static boolean digDiferentes(int n) {
+        int n1 = n, d = 0;
+        while (n1 > 0) { //existe digitos? 
+            d = n1 % 10; // accesar digito  
+            n1 = n1 / 10; // cortar digito  
+            if (frecuencia(n, d) > 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //EJERCICIO#6 (EXTRA QUE EL ING QUIERE QUE ESTE EN EXAMEN)
+    //mismosDigitos (a, b, c, d, e) :Función Lógica que devuelve True, si todos los argumentos tienen los mismos dígitos.
+    public static boolean mismosDigitos(int a, int b, int c) {
+
+        return mismosDigitos(a, b) && mismosDigitos(b, c);
+    }
+
+    //==========================================================================
+    //
+    //===== Al menos 5 Funciones de consultas sobre cadenas de caracteres. =====
+    //
+    //==========================================================================
+    //
+    //EJERCICIO#1
+    //existeDigito(s1) :Función Lógica que devuelve True, si existe al menos un dígito en la cadena s1.
+    // Ejemplo: "abc1" → true, "abc" → false
+    public static boolean existeDigito(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            if (Character.isDigit(s1.charAt(i))) {
+                return true;
+            }
+            i++;
+        }
+        return false;
+    }
+
+    //EJERCICIO#2
+    //frecuencia(s1, ch) :Función que devuelve la cantidad de veces que aparece el carácter ch, en la cadena s1.
+    //Ejemplo: "banana", 'a' → 3
+    public static int frecuencia(String s1, char ch) {
+        int i = 0, c = 0;
+        while (i < s1.length()) {
+            if (s1.charAt(i) == ch) {
+                c++;
+            }
+            i++;
+        }
+        return c;
+    }
+
+    //EJERCICIO#3
+    //diferentes(s1) :Función Lógica que devuelve True, si todos los caracteres de la cadena s1, son diferentes.
+    // Ejemplo: s1 = "abc" → true | s1 = "aba" → false
+    public static boolean diferentes(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            if (frecuencia(s1, s1.charAt(i)) > 1) {
+                return false;
+            }
+            i++;
+        }
+
+        return true;
+    }
+
+    //EJERCICIO#4
+    //palindrome(s1) :Función Lógica que devuelve True, si los caracteres de la cadena s1 forman un palíndrome.
+    // Ejemplo: "radar" → true
+    public static boolean palindrome(String s1) {
+        int i = 0, j = s1.length() - 1;
+        while (i < j) {
+            if (s1.charAt(i) != s1.charAt(j)) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
+    }
+
+    //EJERCICIO#5
+    //
+    //Funcion auxiliar: seEncuentra(s1, ch)
+    //verifica si un carácter ch está en la cadena s1
+    //Ejemplo:
+    //s1 = mundo , ch = d -> true 
+    //s1 = mundo , ch = x -> false 
+    public static boolean seEncuentra(String s1, char ch) {
+        int i = 0;
+        while (i < s1.length()) {
+            if (s1.charAt(i) == ch) {
+                return true;
+            }
+            i++;
+        }
+        return false;
+    }
+
+    //Funcion Principal: estanTodos(s1, s2) :Función lógica que devuelve True, si todos los caracteres de la cadena s1, se encuentran en la cadena s2.
+    // Devuelve true si todos los caracteres de s1 están en s2
+    // Ejemplo: "abc", "bcae" → true
+    public static boolean estanTodos(String s1, String s2) {
+        int i = 0;
+        while (i < s1.length()) {
+            if (!seEncuentra(s2, s1.charAt(i))) {
+                return false;
+            }
+            i++;
+        }
+        return true;
+    }
+
+    //EJERCICIO#6 (EXTRA QUE EL ING QUIERE QUE ESTE EN EL EXAMEN)
+    //mismosChar(s1, s2) :Función lógica que devuelve True, si los caracteres de las cadenas s1 y s2 son los mismos.
+    //Ejemplo: "abc", "bcaa" → true | "abc", "abcd" → false
+    public static boolean mismosChar(String s1, String s2) {
+        return estanTodos(s1, s2) && estanTodos(s2, s1);
+    }
+
+    //==========================================================================
+    //
+    //========= Al menos 5 Funciones o Procedimientos de subCadenas. ===========
+    //
+    //==========================================================================
+    //1. mostrarSubcadenas(s1) :Procedimiento que muestra todas las subcadenas de la cadena s1.
+    public static void mostrarSubcadenas(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            int j = i + 1;
+            while (j <= s1.length()) {
+                System.out.println(s1.substring(i, j));
+                j++;
+            }
+            i++;
+        }
+    }
+
+    //2. mostrarPalindromes(s1) :Procedimiento que muestra todas las subcadenas de la cadena s1, que sean palíndromes.
+    public static void mostrarPalindromes(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            int j = i + 1;
+            while (j <= s1.length()) {
+                String sub = s1.substring(i, j);
+                if (palindrome(sub)) {
+                    System.out.println(sub);
+                }
+                j++;
+            }
+            i++;
+        }
+    }
+
+    //4. mostrarDiferentes(s1): Procedimiento que muestra todas las subcadenas de la cadena s1, tales que todos sus caracteres seandiferentes.
+    public static void mostrarDiferentes(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            int j = i + 1;
+            while (j <= s1.length()) {
+                String sub = s1.substring(i, j);
+                if (diferentes(sub)) {
+                    System.out.println(sub);
+                }
+                j++;
+            }
+            i++;
+        }
+    }
+
+    //6. mostrarLongitud(s1, k) :Procedimiento que muestra todas las subcadenas de la cadena s1, tales que tengan tamaño k.
+    public static void mostrarLongitud(String s1, int k) {
+        int i = 0;
+        while (i + k <= s1.length()) {
+            System.out.println(s1.substring(i, i + k));
+            i++;
+        }
+    }
+
+    //12. existeDigito(s1) :Procedimiento que muestra todas las subcadenas de la cadena s1 dónde existe al menos un dígito.
+    public static void mostrarExisteDigito(String s1) {
+        int i = 0;
+        while (i < s1.length()) {
+            int j = i + 1;
+            while (j <= s1.length()) {
+                String sub = s1.substring(i, j);
+                if (existeDigito(sub)) {
+                    System.out.println(sub);
+                }
+                j++;
+            }
+            i++;
+        }
+    }
+
+}
